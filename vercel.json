@@ -1,9 +1,14 @@
 {
-  "functions": {
-    "dist/server/server.js": {
-      "runtime": "nodejs20.x"
+  "builds": [
+    {
+      "src": "dist/server/server.js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "dist/client/**",
+      "use": "@vercel/static"
     }
-  },
+  ],
   "routes": [
     {
       "src": "/assets/(.*)",
