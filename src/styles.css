@@ -57,10 +57,10 @@
   --popover: oklch(0.21 0.05 245);
   --popover-foreground: oklch(0.97 0.015 230);
 
-  --brand: oklch(0.68 0.13 230);          /* ocean blue #3282B8 */
-  --brand-glow: oklch(0.82 0.10 225);     /* light sky #BBE1FA */
-  --brand-2: oklch(0.36 0.10 245);        /* deep navy #0F4C75 */
-  --gold: oklch(0.82 0.10 225);           /* repurposed as sky accent */
+  --brand: oklch(0.68 0.13 230); /* ocean blue #3282B8 */
+  --brand-glow: oklch(0.82 0.1 225); /* light sky #BBE1FA */
+  --brand-2: oklch(0.36 0.1 245); /* deep navy #0F4C75 */
+  --gold: oklch(0.82 0.1 225); /* repurposed as sky accent */
 
   --primary: oklch(0.68 0.13 230);
   --primary-foreground: oklch(0.12 0.04 245);
@@ -68,7 +68,7 @@
   --secondary-foreground: oklch(0.97 0.015 230);
   --muted: oklch(0.26 0.05 245);
   --muted-foreground: oklch(0.78 0.025 230);
-  --accent: oklch(0.36 0.10 245);
+  --accent: oklch(0.36 0.1 245);
   --accent-foreground: oklch(0.97 0.015 230);
   --destructive: oklch(0.62 0.22 25);
   --destructive-foreground: oklch(0.98 0 0);
@@ -76,24 +76,33 @@
   --input: oklch(1 0 0 / 14%);
   --ring: oklch(0.68 0.13 230);
 
-  --gradient-brand: linear-gradient(135deg, oklch(0.36 0.10 245), oklch(0.68 0.13 230) 60%, oklch(0.82 0.10 225));
-  --gradient-gold: linear-gradient(135deg, oklch(0.82 0.10 225), oklch(0.68 0.13 230));
+  --gradient-brand: linear-gradient(
+    135deg,
+    oklch(0.36 0.1 245),
+    oklch(0.68 0.13 230) 60%,
+    oklch(0.82 0.1 225)
+  );
+  --gradient-gold: linear-gradient(135deg, oklch(0.82 0.1 225), oklch(0.68 0.13 230));
   --gradient-radial: radial-gradient(ellipse at top, oklch(0.68 0.13 230 / 0.25), transparent 60%);
   --gradient-mesh:
-    radial-gradient(at 20% 20%, oklch(0.36 0.10 245 / 0.35), transparent 50%),
+    radial-gradient(at 20% 20%, oklch(0.36 0.1 245 / 0.35), transparent 50%),
     radial-gradient(at 80% 0%, oklch(0.68 0.13 230 / 0.25), transparent 50%),
-    radial-gradient(at 60% 100%, oklch(0.82 0.10 225 / 0.18), transparent 55%);
+    radial-gradient(at 60% 100%, oklch(0.82 0.1 225 / 0.18), transparent 55%);
 
   --shadow-glow: 0 20px 80px -20px oklch(0.68 0.13 230 / 0.55);
   --shadow-card: 0 10px 40px -10px oklch(0 0 0 / 0.55);
-  --shadow-elevated: 0 30px 80px -30px oklch(0.36 0.10 245 / 0.55);
+  --shadow-elevated: 0 30px 80px -30px oklch(0.36 0.1 245 / 0.55);
 
   --transition-smooth: 400ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
-  * { border-color: var(--color-border); }
-  html { scroll-behavior: smooth; }
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
@@ -102,11 +111,24 @@
     background-attachment: fixed;
   }
   @media (max-width: 767px) {
-    body { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+    body {
+      padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+    }
   }
-  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
-  ::selection { background: oklch(0.68 0.13 230 / 0.35); color: var(--color-foreground); }
-  img { content-visibility: auto; }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background: oklch(0.68 0.13 230 / 0.35);
+    color: var(--color-foreground);
+  }
+  img {
+    content-visibility: auto;
+  }
 }
 
 @utility container-x {
@@ -115,7 +137,11 @@
   padding-inline: 1.25rem;
   max-width: 1280px;
 }
-@media (min-width: 768px) { .container-x { padding-inline: 2rem; } }
+@media (min-width: 768px) {
+  .container-x {
+    padding-inline: 2rem;
+  }
+}
 
 @utility text-gradient {
   background: var(--gradient-brand);
@@ -149,42 +175,71 @@
   border-radius: inherit;
   padding: 1px;
   background: var(--gradient-brand);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
-          mask-composite: exclude;
+  mask-composite: exclude;
   pointer-events: none;
   opacity: 0.8;
 }
 
 @utility cover-mesh {
   background:
-    radial-gradient(at 30% 30%, oklch(0.36 0.10 245 / 0.55), transparent 55%),
+    radial-gradient(at 30% 30%, oklch(0.36 0.1 245 / 0.55), transparent 55%),
     radial-gradient(at 70% 70%, oklch(0.68 0.13 230 / 0.55), transparent 55%),
-    radial-gradient(at 50% 100%, oklch(0.82 0.10 225 / 0.30), transparent 60%),
-    oklch(0.21 0.05 245);
+    radial-gradient(at 50% 100%, oklch(0.82 0.1 225 / 0.3), transparent 60%), oklch(0.21 0.05 245);
 }
 
 @keyframes float-slow {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
 }
 @keyframes pulse-glow {
-  0%, 100% { opacity: 0.4; }
-  50% { opacity: 0.9; }
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.9;
+  }
 }
 @keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
 @keyframes fade-up {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-@utility animate-float { animation: float-slow 6s ease-in-out infinite; }
-@utility animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
-@utility animate-marquee { animation: marquee 30s linear infinite; }
-@utility animate-fade-up { animation: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@utility animate-float {
+  animation: float-slow 6s ease-in-out infinite;
+}
+@utility animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+@utility animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+@utility animate-fade-up {
+  animation: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
 
 @utility grid-bg {
   background-image:

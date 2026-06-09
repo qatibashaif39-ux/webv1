@@ -51,8 +51,7 @@ export const posts: BlogPost[] = [
   {
     slug: "react-vs-vue-vs-angular-2025",
     title: "مقارنة شاملة: React vs Vue vs Angular في 2025",
-    excerpt:
-      "أيّ إطار عمل تختار لمشروعك القادم؟ مقارنة موضوعية تساعدك على اتخاذ القرار الصحيح.",
+    excerpt: "أيّ إطار عمل تختار لمشروعك القادم؟ مقارنة موضوعية تساعدك على اتخاذ القرار الصحيح.",
     category: "الأطر البرمجية",
     author: "فريق كود كرافت",
     date: "2025-11-20",
@@ -83,8 +82,7 @@ export const posts: BlogPost[] = [
   {
     slug: "mobile-app-design-trends-2025",
     title: "اتجاهات تصميم تطبيقات الجوال 2025",
-    excerpt:
-      "اكتشف أحدث صيحات التصميم التي تتبناها التطبيقات الأكثر نجاحاً هذا العام.",
+    excerpt: "اكتشف أحدث صيحات التصميم التي تتبناها التطبيقات الأكثر نجاحاً هذا العام.",
     category: "تصميم التطبيقات",
     author: "فريق كود كرافت",
     date: "2025-11-10",
@@ -115,8 +113,7 @@ export const posts: BlogPost[] = [
   {
     slug: "seo-arabic-websites-guide",
     title: "دليل تحسين السيو للمواقع العربية",
-    excerpt:
-      "خطوات عملية لتصدّر نتائج بحث Google باللغة العربية وزيادة الزيارات العضوية لموقعك.",
+    excerpt: "خطوات عملية لتصدّر نتائج بحث Google باللغة العربية وزيادة الزيارات العضوية لموقعك.",
     category: "تحسين محركات البحث",
     author: "فريق كود كرافت",
     date: "2025-11-01",
@@ -171,8 +168,7 @@ export const posts: BlogPost[] = [
       },
       {
         heading: "Google Cloud: للذكاء الاصطناعي",
-        paragraph:
-          "خيار ممتاز للمنتجات التي تعتمد على ML/AI، مع أدوات بيانات قوية مثل BigQuery.",
+        paragraph: "خيار ممتاز للمنتجات التي تعتمد على ML/AI، مع أدوات بيانات قوية مثل BigQuery.",
       },
       {
         heading: "Azure: للمؤسسات",
@@ -184,8 +180,7 @@ export const posts: BlogPost[] = [
   {
     slug: "secure-payments-integration",
     title: "تكامل بوابات الدفع: دليل الأمان الكامل",
-    excerpt:
-      "كل ما تحتاج معرفته لتكامل آمن مع Stripe و Tap و HyperPay وحماية بيانات عملائك.",
+    excerpt: "كل ما تحتاج معرفته لتكامل آمن مع Stripe و Tap و HyperPay وحماية بيانات عملائك.",
     category: "المتاجر الإلكترونية",
     author: "فريق كود كرافت",
     date: "2025-10-10",
@@ -203,8 +198,7 @@ export const posts: BlogPost[] = [
       },
       {
         heading: "2. التحقق من Webhooks",
-        paragraph:
-          "كل Webhook يجب التحقق من توقيعه قبل المعالجة. أي تساهل هنا يفتح ثغرة كبيرة.",
+        paragraph: "كل Webhook يجب التحقق من توقيعه قبل المعالجة. أي تساهل هنا يفتح ثغرة كبيرة.",
       },
       {
         heading: "3. الامتثال لـ PCI DSS",

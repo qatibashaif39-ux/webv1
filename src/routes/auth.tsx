@@ -8,10 +8,10 @@ export const Route = createFileRoute("/auth")({
     meta: [
       { title: "تسجيل الدخول — كود كرافت" },
       { name: "description", content: "تسجيل دخول لوحة إدارة كود كرافت." },
-      { name: "robots", content: "noindex,nofollow" }
-    ]
+      { name: "robots", content: "noindex,nofollow" },
+    ],
   }),
-  component: AuthPage
+  component: AuthPage,
 });
 
 function AuthPage() {
@@ -31,7 +31,7 @@ function AuthPage() {
     e.preventDefault();
     if (busy) return;
     setBusy(true);
-    
+
     try {
       if (email === "Belal@admin.com" && password === "Bilal147") {
         toast.success("مرحباً أيها المدير");
@@ -67,7 +67,7 @@ function AuthPage() {
               required
               autoComplete="email"
               value={email}
-              onChange={e => setEmail(e.target.value)}
+              onChange={(e) => setEmail(e.target.value)}
               placeholder="البريد الإلكتروني"
               className="w-full glass rounded-xl pr-10 pl-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand"
             />
@@ -79,7 +79,7 @@ function AuthPage() {
               required
               autoComplete="current-password"
               value={password}
-              onChange={e => setPassword(e.target.value)}
+              onChange={(e) => setPassword(e.target.value)}
               placeholder="كلمة السر"
               className="w-full glass rounded-xl pr-10 pl-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand"
             />
