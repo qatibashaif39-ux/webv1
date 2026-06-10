@@ -38,7 +38,11 @@ export interface PostRow {
 function parseTags(tagsStr: unknown): string[] {
   if (Array.isArray(tagsStr)) return tagsStr;
   if (typeof tagsStr === "string") {
-    try { return JSON.parse(tagsStr); } catch { return []; }
+    try {
+      return JSON.parse(tagsStr);
+    } catch {
+      return [];
+    }
   }
   return [];
 }
@@ -56,7 +60,9 @@ function rowToPost(r: any): PostRow {
 export const listProjects = createServerFn({ method: "GET" }).handler(async () => {
   const { getDb } = await import("@/lib/db.server");
   const db = getDb();
-  const rows = db.prepare("SELECT * FROM projects WHERE published = 1 ORDER BY sort_order DESC, created_at DESC").all() as any[];
+  const rows = db
+    .prepare("SELECT * FROM projects WHERE published = 1 ORDER BY sort_order DESC, created_at DESC")
+    .all() as any[];
   return rows.map(rowToProject) as ProjectRow[];
 });
 
@@ -65,7 +71,9 @@ export const getProject = createServerFn({ method: "GET" })
   .handler(async ({ data }) => {
     const { getDb } = await import("@/lib/db.server");
     const db = getDb();
-    const row = db.prepare("SELECT * FROM projects WHERE slug = ? AND published = 1").get(data.slug) as any;
+    const row = db
+      .prepare("SELECT * FROM projects WHERE slug = ? AND published = 1")
+      .get(data.slug) as any;
     if (!row) return null;
     return rowToProject(row) as ProjectRow;
   });
@@ -73,7 +81,9 @@ export const getProject = createServerFn({ method: "GET" })
 export const listPosts = createServerFn({ method: "GET" }).handler(async () => {
   const { getDb } = await import("@/lib/db.server");
   const db = getDb();
-  const rows = db.prepare("SELECT * FROM posts WHERE published = 1 ORDER BY published_at DESC").all() as any[];
+  const rows = db
+    .prepare("SELECT * FROM posts WHERE published = 1 ORDER BY published_at DESC")
+    .all() as any[];
   return rows.map(rowToPost) as PostRow[];
 });
 
@@ -82,7 +92,9 @@ export const getPost = createServerFn({ method: "GET" })
   .handler(async ({ data }) => {
     const { getDb } = await import("@/lib/db.server");
     const db = getDb();
-    const row = db.prepare("SELECT * FROM posts WHERE slug = ? AND published = 1").get(data.slug) as any;
+    const row = db
+      .prepare("SELECT * FROM posts WHERE slug = ? AND published = 1")
+      .get(data.slug) as any;
     if (!row) return null;
     return rowToPost(row) as PostRow;
   });
@@ -102,15 +114,28 @@ export const submitContact = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const { getDb } = await import("@/lib/db.server");
     const db = getDb();
-    db.prepare("INSERT INTO contact_messages (id, name, email, phone, subject, message) VALUES (?, ?, ?, ?, ?, ?)")
-      .run(crypto.randomUUID(), data.name, data.email, data.phone ?? "", data.subject ?? "", data.message);
+    db.prepare(
+      "INSERT INTO contact_messages (id, name, email, phone, subject, message) VALUES (?, ?, ?, ?, ?, ?)",
+    ).run(
+      crypto.randomUUID(),
+      data.name,
+      data.email,
+      data.phone ?? "",
+      data.subject ?? "",
+      data.message,
+    );
     return { ok: true };
   });
 
 // ---------- Admin operations ----------
 
 const projectInputSchema = z.object({
-  slug: z.string().trim().min(1).max(120).regex(/^[a-z0-9-]+$/),
+  slug: z
+    .string()
+    .trim()
+    .min(1)
+    .max(120)
+    .regex(/^[a-z0-9-]+$/),
   title: z.string().trim().min(1).max(200),
   category: z.string().trim().min(1).max(40),
   excerpt: z.string().trim().max(500).default(""),
@@ -124,13 +149,14 @@ const projectInputSchema = z.object({
   sort_order: z.number().int().default(0),
 });
 
-export const adminListProjects = createServerFn({ method: "GET" })
-  .handler(async () => {
-    const { getDb } = await import("@/lib/db.server");
-    const db = getDb();
-    const rows = db.prepare("SELECT * FROM projects ORDER BY sort_order DESC, created_at DESC").all() as any[];
-    return rows.map(rowToProject) as ProjectRow[];
-  });
+export const adminListProjects = createServerFn({ method: "GET" }).handler(async () => {
+  const { getDb } = await import("@/lib/db.server");
+  const db = getDb();
+  const rows = db
+    .prepare("SELECT * FROM projects ORDER BY sort_order DESC, created_at DESC")
+    .all() as any[];
+  return rows.map(rowToProject) as ProjectRow[];
+});
 
 export const adminSaveProject = createServerFn({ method: "POST" })
   .validator((d: unknown) =>
@@ -141,11 +167,41 @@ export const adminSaveProject = createServerFn({ method: "POST" })
     const db = getDb();
     const v = data.values;
     if (data.id) {
-      db.prepare(`UPDATE projects SET slug=?,title=?,category=?,excerpt=?,description=?,cover=?,tags=?,client=?,year=?,url=?,published=?,sort_order=?,updated_at=datetime('now') WHERE id=?`)
-        .run(v.slug, v.title, v.category, v.excerpt, v.description, v.cover, JSON.stringify(v.tags), v.client, v.year, v.url, v.published ? 1 : 0, v.sort_order, data.id);
+      db.prepare(
+        `UPDATE projects SET slug=?,title=?,category=?,excerpt=?,description=?,cover=?,tags=?,client=?,year=?,url=?,published=?,sort_order=?,updated_at=datetime('now') WHERE id=?`,
+      ).run(
+        v.slug,
+        v.title,
+        v.category,
+        v.excerpt,
+        v.description,
+        v.cover,
+        JSON.stringify(v.tags),
+        v.client,
+        v.year,
+        v.url,
+        v.published ? 1 : 0,
+        v.sort_order,
+        data.id,
+      );
     } else {
-      db.prepare(`INSERT INTO projects (id,slug,title,category,excerpt,description,cover,tags,client,year,url,published,sort_order) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)`)
-        .run(crypto.randomUUID(), v.slug, v.title, v.category, v.excerpt, v.description, v.cover, JSON.stringify(v.tags), v.client, v.year, v.url, v.published ? 1 : 0, v.sort_order);
+      db.prepare(
+        `INSERT INTO projects (id,slug,title,category,excerpt,description,cover,tags,client,year,url,published,sort_order) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+      ).run(
+        crypto.randomUUID(),
+        v.slug,
+        v.title,
+        v.category,
+        v.excerpt,
+        v.description,
+        v.cover,
+        JSON.stringify(v.tags),
+        v.client,
+        v.year,
+        v.url,
+        v.published ? 1 : 0,
+        v.sort_order,
+      );
     }
     return { ok: true };
   });
@@ -160,7 +216,12 @@ export const adminDeleteProject = createServerFn({ method: "POST" })
   });
 
 const postInputSchema = z.object({
-  slug: z.string().trim().min(1).max(120).regex(/^[a-z0-9-]+$/),
+  slug: z
+    .string()
+    .trim()
+    .min(1)
+    .max(120)
+    .regex(/^[a-z0-9-]+$/),
   title: z.string().trim().min(1).max(200),
   excerpt: z.string().trim().max(500).default(""),
   content: z.string().trim().max(50000).default(""),
@@ -172,13 +233,12 @@ const postInputSchema = z.object({
   published_at: z.string().default(() => new Date().toISOString()),
 });
 
-export const adminListPosts = createServerFn({ method: "GET" })
-  .handler(async () => {
-    const { getDb } = await import("@/lib/db.server");
-    const db = getDb();
-    const rows = db.prepare("SELECT * FROM posts ORDER BY published_at DESC").all() as any[];
-    return rows.map(rowToPost) as PostRow[];
-  });
+export const adminListPosts = createServerFn({ method: "GET" }).handler(async () => {
+  const { getDb } = await import("@/lib/db.server");
+  const db = getDb();
+  const rows = db.prepare("SELECT * FROM posts ORDER BY published_at DESC").all() as any[];
+  return rows.map(rowToPost) as PostRow[];
+});
 
 export const adminSavePost = createServerFn({ method: "POST" })
   .validator((d: unknown) =>
@@ -189,11 +249,37 @@ export const adminSavePost = createServerFn({ method: "POST" })
     const db = getDb();
     const v = data.values;
     if (data.id) {
-      db.prepare(`UPDATE posts SET slug=?,title=?,excerpt=?,content=?,cover=?,tags=?,author=?,read_time=?,published=?,published_at=?,updated_at=datetime('now') WHERE id=?`)
-        .run(v.slug, v.title, v.excerpt, v.content, v.cover, JSON.stringify(v.tags), v.author, v.read_time, v.published ? 1 : 0, v.published_at, data.id);
+      db.prepare(
+        `UPDATE posts SET slug=?,title=?,excerpt=?,content=?,cover=?,tags=?,author=?,read_time=?,published=?,published_at=?,updated_at=datetime('now') WHERE id=?`,
+      ).run(
+        v.slug,
+        v.title,
+        v.excerpt,
+        v.content,
+        v.cover,
+        JSON.stringify(v.tags),
+        v.author,
+        v.read_time,
+        v.published ? 1 : 0,
+        v.published_at,
+        data.id,
+      );
     } else {
-      db.prepare(`INSERT INTO posts (id,slug,title,excerpt,content,cover,tags,author,read_time,published,published_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)`)
-        .run(crypto.randomUUID(), v.slug, v.title, v.excerpt, v.content, v.cover, JSON.stringify(v.tags), v.author, v.read_time, v.published ? 1 : 0, v.published_at);
+      db.prepare(
+        `INSERT INTO posts (id,slug,title,excerpt,content,cover,tags,author,read_time,published,published_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)`,
+      ).run(
+        crypto.randomUUID(),
+        v.slug,
+        v.title,
+        v.excerpt,
+        v.content,
+        v.cover,
+        JSON.stringify(v.tags),
+        v.author,
+        v.read_time,
+        v.published ? 1 : 0,
+        v.published_at,
+      );
     }
     return { ok: true };
   });
@@ -207,12 +293,11 @@ export const adminDeletePost = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
-export const adminListMessages = createServerFn({ method: "GET" })
-  .handler(async () => {
-    const { getDb } = await import("@/lib/db.server");
-    const db = getDb();
-    return db.prepare("SELECT * FROM contact_messages ORDER BY created_at DESC").all();
-  });
+export const adminListMessages = createServerFn({ method: "GET" }).handler(async () => {
+  const { getDb } = await import("@/lib/db.server");
+  const db = getDb();
+  return db.prepare("SELECT * FROM contact_messages ORDER BY created_at DESC").all();
+});
 
 export const adminUpdateMessageStatus = createServerFn({ method: "POST" })
   .validator((d: unknown) =>
@@ -235,7 +320,6 @@ export const adminDeleteMessage = createServerFn({ method: "POST" })
   });
 
 // Always returns isAdmin: true on the server (auth guard is client-side cookie)
-export const getIsAdmin = createServerFn({ method: "GET" })
-  .handler(async () => {
-    return { isAdmin: true };
-  });
+export const getIsAdmin = createServerFn({ method: "GET" }).handler(async () => {
+  return { isAdmin: true };
+});

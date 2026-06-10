@@ -19,9 +19,16 @@ export const Route = createFileRoute("/works")({
   head: () => ({
     meta: [
       { title: "أعمالنا — معرض مشاريع كود كرافت" },
-      { name: "description", content: "استعرض مشاريع كود كرافت: تطبيقات ويب، تطبيقات جوال، متاجر إلكترونية، وحلول سحابية احترافية." },
+      {
+        name: "description",
+        content:
+          "استعرض مشاريع كود كرافت: تطبيقات ويب، تطبيقات جوال، متاجر إلكترونية، وحلول سحابية احترافية.",
+      },
       { property: "og:title", content: "أعمالنا — معرض مشاريع كود كرافت" },
-      { property: "og:description", content: "نماذج حقيقية من مشاريع برمجية ساعدت عملاءنا على تحقيق نمو ملموس." },
+      {
+        property: "og:description",
+        content: "نماذج حقيقية من مشاريع برمجية ساعدت عملاءنا على تحقيق نمو ملموس.",
+      },
       { property: "og:url", content: "/works" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -46,12 +53,15 @@ function WorksPage() {
       <section className="pt-32 pb-12 relative overflow-hidden">
         <div className="absolute inset-0 -z-10 grid-bg opacity-40" />
         <div className="container-x text-center">
-          <span className="inline-block text-xs font-bold text-brand tracking-widest uppercase mb-4">معرض الأعمال</span>
+          <span className="inline-block text-xs font-bold text-brand tracking-widest uppercase mb-4">
+            معرض الأعمال
+          </span>
           <h1 className="text-5xl md:text-7xl font-black mb-6">
             مشاريع <span className="text-gradient">نفخر بها</span>
           </h1>
           <p className="max-w-2xl mx-auto text-lg text-muted-foreground">
-            مجموعة من المشاريع التي صنعناها مع عملائنا في قطاعات متنوعة. كل مشروع قصة نجاح بأرقام حقيقية.
+            مجموعة من المشاريع التي صنعناها مع عملائنا في قطاعات متنوعة. كل مشروع قصة نجاح بأرقام
+            حقيقية.
           </p>
         </div>
       </section>
@@ -84,19 +94,31 @@ function WorksPage() {
               >
                 <div className="aspect-[4/3] cover-mesh relative overflow-hidden">
                   {p.cover ? (
-                    <img src={p.cover} alt={p.title} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                    <img
+                      src={p.cover}
+                      alt={p.title}
+                      loading="lazy"
+                      decoding="async"
+                      className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                    />
                   ) : (
                     <div className="absolute inset-0 grid place-items-center">
                       <span className="text-5xl font-black text-gradient opacity-30">{p.year}</span>
                     </div>
                   )}
                   <div className="absolute top-4 right-4">
-                    <span className="glass px-3 py-1 rounded-full text-xs font-bold">{p.category}</span>
+                    <span className="glass px-3 py-1 rounded-full text-xs font-bold">
+                      {p.category}
+                    </span>
                   </div>
                 </div>
                 <div className="p-6">
-                  <h3 className="text-xl font-bold mb-2 group-hover:text-brand transition">{p.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-4 line-clamp-2">{p.excerpt}</p>
+                  <h3 className="text-xl font-bold mb-2 group-hover:text-brand transition">
+                    {p.title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed mb-4 line-clamp-2">
+                    {p.excerpt}
+                  </p>
                   <div className="flex items-center justify-between text-xs">
                     <span className="text-muted-foreground">{p.client}</span>
                     <span className="text-brand inline-flex items-center gap-1 font-semibold">
@@ -107,7 +129,9 @@ function WorksPage() {
               </Link>
             ))}
           </div>
-          {!filtered.length && <p className="text-center text-muted-foreground py-12">لا توجد مشاريع في هذه الفئة.</p>}
+          {!filtered.length && (
+            <p className="text-center text-muted-foreground py-12">لا توجد مشاريع في هذه الفئة.</p>
+          )}
         </div>
       </section>
 

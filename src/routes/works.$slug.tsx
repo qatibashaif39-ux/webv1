@@ -25,17 +25,19 @@ export const Route = createFileRoute("/works/$slug")({
         { name: "twitter:card", content: "summary_large_image" },
       ],
       links: [{ rel: "canonical", href: `/works/${p.slug}` }],
-      scripts: [{
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "CreativeWork",
-          name: p.title,
-          description: p.excerpt,
-          creator: { "@type": "Organization", name: "CodeCraft" },
-          datePublished: p.year,
-        }),
-      }],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "CreativeWork",
+            name: p.title,
+            description: p.excerpt,
+            creator: { "@type": "Organization", name: "CodeCraft" },
+            datePublished: p.year,
+          }),
+        },
+      ],
     };
   },
   component: ProjectDetail,
@@ -43,7 +45,9 @@ export const Route = createFileRoute("/works/$slug")({
     <div className="min-h-screen grid place-items-center">
       <div className="text-center">
         <h1 className="text-4xl font-black mb-4">المشروع غير موجود</h1>
-        <Link to="/works" className="text-brand">العودة للأعمال</Link>
+        <Link to="/works" className="text-brand">
+          العودة للأعمال
+        </Link>
       </div>
     </div>
   ),
@@ -57,18 +61,32 @@ function ProjectDetail() {
       <Navbar />
       <article className="pt-32 pb-24">
         <div className="container-x max-w-5xl">
-          <Link to="/works" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-brand mb-8">
+          <Link
+            to="/works"
+            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-brand mb-8"
+          >
             <ArrowRight className="w-4 h-4" /> كل الأعمال
           </Link>
-          <span className="inline-block text-xs font-bold text-brand tracking-widest uppercase mb-4">{p.category}</span>
+          <span className="inline-block text-xs font-bold text-brand tracking-widest uppercase mb-4">
+            {p.category}
+          </span>
           <h1 className="text-4xl md:text-6xl font-black mb-6">{p.title}</h1>
-          <p className="text-xl text-muted-foreground leading-relaxed mb-10 max-w-3xl">{p.excerpt}</p>
+          <p className="text-xl text-muted-foreground leading-relaxed mb-10 max-w-3xl">
+            {p.excerpt}
+          </p>
 
           <div className="aspect-[16/9] rounded-3xl cover-mesh grid place-items-center mb-12 glow-border relative overflow-hidden">
             {p.cover ? (
-              <img src={p.cover} alt={p.title} className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
+              <img
+                src={p.cover}
+                alt={p.title}
+                className="absolute inset-0 w-full h-full object-cover"
+                loading="lazy"
+              />
             ) : (
-              <span className="text-7xl md:text-9xl font-black text-gradient opacity-50">{p.year}</span>
+              <span className="text-7xl md:text-9xl font-black text-gradient opacity-50">
+                {p.year}
+              </span>
             )}
           </div>
 
@@ -88,7 +106,12 @@ function ProjectDetail() {
               </div>
             )}
             {p.url && (
-              <a href={p.url} target="_blank" rel="noopener noreferrer" className="glass rounded-2xl p-6 hover:border-brand/50 transition">
+              <a
+                href={p.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="glass rounded-2xl p-6 hover:border-brand/50 transition"
+              >
                 <ExternalLink className="w-5 h-5 text-brand mb-2" />
                 <div className="text-xs text-muted-foreground mb-1">رابط المشروع</div>
                 <div className="font-bold text-sm truncate">{p.url}</div>
@@ -99,7 +122,9 @@ function ProjectDetail() {
           {p.description && (
             <section className="mb-10">
               <h2 className="text-2xl md:text-3xl font-black mb-4">نظرة عامة</h2>
-              <p className="text-lg text-muted-foreground leading-loose whitespace-pre-wrap">{p.description}</p>
+              <p className="text-lg text-muted-foreground leading-loose whitespace-pre-wrap">
+                {p.description}
+              </p>
             </section>
           )}
 
@@ -107,7 +132,11 @@ function ProjectDetail() {
             <section className="mb-10">
               <h2 className="text-2xl md:text-3xl font-black mb-4">التقنيات المستخدمة</h2>
               <div className="flex flex-wrap gap-2">
-                {p.tags.map((t: string) => <span key={t} className="px-4 py-2 rounded-full glass text-sm font-semibold">{t}</span>)}
+                {p.tags.map((t: string) => (
+                  <span key={t} className="px-4 py-2 rounded-full glass text-sm font-semibold">
+                    {t}
+                  </span>
+                ))}
               </div>
             </section>
           )}
@@ -115,7 +144,11 @@ function ProjectDetail() {
           <div className="mt-16 glass glow-border rounded-3xl p-10 text-center">
             <h3 className="text-2xl md:text-3xl font-black mb-4">هل لديك مشروع مشابه؟</h3>
             <p className="text-muted-foreground mb-6">دعنا نحوّل فكرتك إلى منتج رقمي ناجح.</p>
-            <Link to="/" hash="contact" className="inline-flex items-center gap-2 rounded-full bg-[var(--gradient-brand)] px-7 py-3.5 font-semibold text-primary-foreground hover:shadow-[var(--shadow-glow)] transition-all">
+            <Link
+              to="/"
+              hash="contact"
+              className="inline-flex items-center gap-2 rounded-full bg-[var(--gradient-brand)] px-7 py-3.5 font-semibold text-primary-foreground hover:shadow-[var(--shadow-glow)] transition-all"
+            >
               <Check className="w-4 h-4" /> ابدأ مشروعك معنا
             </Link>
           </div>

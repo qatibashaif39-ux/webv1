@@ -11,8 +11,12 @@ export const Route = createFileRoute("/sitemap.xml")({
         const db = getDb();
         const today = new Date().toISOString().split("T")[0];
 
-        const projects = db.prepare("SELECT slug FROM projects WHERE published = 1").all() as { slug: string }[];
-        const posts = db.prepare("SELECT slug, published_at FROM posts WHERE published = 1").all() as { slug: string; published_at: string }[];
+        const projects = db.prepare("SELECT slug FROM projects WHERE published = 1").all() as {
+          slug: string;
+        }[];
+        const posts = db
+          .prepare("SELECT slug, published_at FROM posts WHERE published = 1")
+          .all() as { slug: string; published_at: string }[];
 
         const staticEntries = [
           { path: "/", changefreq: "weekly", priority: "1.0", lastmod: today },
@@ -20,19 +24,28 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/blog", changefreq: "daily", priority: "0.9", lastmod: today },
         ];
         const workEntries = projects.map((p) => ({
-          path: `/works/${p.slug}`, changefreq: "monthly", priority: "0.7", lastmod: today,
+          path: `/works/${p.slug}`,
+          changefreq: "monthly",
+          priority: "0.7",
+          lastmod: today,
         }));
         const blogEntries = posts.map((p) => ({
-          path: `/blog/${p.slug}`, changefreq: "monthly", priority: "0.7",
+          path: `/blog/${p.slug}`,
+          changefreq: "monthly",
+          priority: "0.7",
           lastmod: p.published_at?.slice(0, 10) ?? today,
         }));
 
-        const urls = [...staticEntries, ...workEntries, ...blogEntries].map((e) => `  <url>
+        const urls = [...staticEntries, ...workEntries, ...blogEntries]
+          .map(
+            (e) => `  <url>
     <loc>${BASE_URL}${e.path}</loc>
     <lastmod>${e.lastmod}</lastmod>
     <changefreq>${e.changefreq}</changefreq>
     <priority>${e.priority}</priority>
-  </url>`).join("\n");
+  </url>`,
+          )
+          .join("\n");
 
         const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -46,4 +59,3 @@ ${urls}
     },
   },
 });
-
